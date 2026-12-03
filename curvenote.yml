@@ -152,6 +152,7 @@ project:
     - file: article.md
     - file: data.md
     - file: supplementary.md
+    - file: interactive.md
     - title: Reproducible Figures
       children:
         - file: reproducing_figures/Figure_1.md

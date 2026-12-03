@@ -34,11 +34,11 @@ p
 
 +++
 
-## Fig. 6d
+## Fig. 6e
 
 We examined predicted chromatin accessibility using the STEAM-v1 model across a 200 kb region centered on the Afp TSS.
 
-```{code-cell #Fig6d_Afp_Hepatocytes_prediction} r
+```{code-cell #Fig6e_Afp_Hepatocytes_prediction} r
 web_path = "https://shendure-web.gs.washington.edu/content/members/cxqiu/public/backup/jax_atac/download/reproducing_figures"
 
 library(ggplot2)
@@ -59,7 +59,7 @@ cluster_color_plate = c(
     "cluster_10" = "#1f77b4",
     "cluster_11" = "#ffbb78")
 
-dat = read.csv(paste0(web_path, "/Fig6d_Afp_Hepatocytes_enhancers.csv"))
+dat = read.csv(paste0(web_path, "/Fig6e_Afp_Hepatocytes_enhancers.csv"))
 
 p = ggplot(dat, aes(x_axis, y_axis, fill= cluster)) +
     geom_tile() +
@@ -69,9 +69,9 @@ p = ggplot(dat, aes(x_axis, y_axis, fill= cluster)) +
     theme_void() +
     theme(legend.position="none")
 
-ggsave("Fig6d_Afp_Hepatocytes_enhancers.png", p, width = 5, height = 5, dpi = 300)
+ggsave("Fig6e_Afp_Hepatocytes_enhancers.png", p, width = 5, height = 5, dpi = 300)
 
-dat = read.csv(paste0(web_path, "/Fig6d_Afp_Hepatocytes_prediction.csv"))
+dat = read.csv(paste0(web_path, "/Fig6e_Afp_Hepatocytes_prediction.csv"))
 
 p = ggplot(dat, aes(x_axis, y_axis, fill= score)) +
     geom_tile() +
@@ -82,17 +82,32 @@ p = ggplot(dat, aes(x_axis, y_axis, fill= score)) +
     theme(legend.position="none",
           panel.background = element_rect(fill = "#440154", color = NA))
 
-ggsave("Fig6d_Afp_Hepatocytes_prediction.png", p, width = 5, height = 5, dpi = 300)
+ggsave("Fig6e_Afp_Hepatocytes_prediction.png", p, width = 5, height = 5, dpi = 300)
 p
 ```
 
 +++
 
-## Fig. 6e
+## Fig. 6e (interactive)
+
+```{anywidget css="../widgets/fig6e.css"} ../widgets/fig6e.js
+{
+"data_url": "https://cn-scms-datastore.s3.us-east-1.amazonaws.com/csev-steam-1/full",
+"gene": "AFP",
+"chrom": "chr4",
+"pos": 73436220,
+"cell\_type": "Hepatocytes",
+"window\_kb": 100
+}
+```
+
++++
+
+## Fig. 6f
 
 Across nine clusters, lifted regions in species lacking enhancers defined 570 non-enhancers (vs. 591 enhancers), compared by STEAM-v1 scores and Afp TSS distance.
 
-```{code-cell #Fig6e_compare_enhancers_and_non_enhancers} r
+```{code-cell #Fig6f_compare_enhancers_and_non_enhancers} r
 web_path = "https://shendure-web.gs.washington.edu/content/members/cxqiu/public/backup/jax_atac/download/reproducing_figures"
 
 library(ggplot2)
@@ -112,7 +127,7 @@ cluster_color_plate = c(
     "cluster_10" = "#1f77b4",
     "cluster_11" = "#ffbb78")
 
-df = read.csv(paste0(web_path, "/Fig6e_compare_enhancers_and_non_enhancers.csv"), sep = "\t")
+df = read.csv(paste0(web_path, "/Fig6f_compare_enhancers_and_non_enhancers.csv"), sep = "\t")
 
 # Numbered y-axis labels: "1" through "11"
 cluster_levels = rev(names(cluster_color_plate))
@@ -155,32 +170,17 @@ p3 = base_plot(df, "log_phred_score") +
 
 p = p1 / p2 / p3
 
-ggsave("Fig6e_compare_enhancers_and_non_enhancers.pdf", p, width = 11, height = 9)
+ggsave("Fig6f_compare_enhancers_and_non_enhancers.pdf", p, width = 11, height = 9)
 p
 ```
 
 +++
 
-## Fig. 6e (interactive)
-
-```{anywidget css="../widgets/fig6e.css"} ../widgets/fig6e.js
-{
-"data_url": "https://cn-scms-datastore.s3.us-east-1.amazonaws.com/csev-steam-1/full",
-"gene": "AFP",
-"chrom": "chr4",
-"pos": 73436220,
-"cell\_type": "Hepatocytes",
-"window\_kb": 100
-}
-```
-
-+++
-
-## Fig. 6f
+## Fig. 6g
 
 Zoom-in -10k to +2k of Afp TSS region.
 
-```{code-cell #Fig6f_Afp_Hepatocytes_prediction_subregion} r
+```{code-cell #Fig6g_Afp_Hepatocytes_prediction_subregion} r
 web_path = "https://shendure-web.gs.washington.edu/content/members/cxqiu/public/backup/jax_atac/download/reproducing_figures"
 
 library(ggplot2)
@@ -200,7 +200,7 @@ cluster_color_plate = c(
     "cluster_10" = "#1f77b4",
     "cluster_11" = "#ffbb78")
 
-dat = read.csv(paste0(web_path, "/Fig6d_Afp_Hepatocytes_enhancers.csv"))
+dat = read.csv(paste0(web_path, "/Fig6e_Afp_Hepatocytes_enhancers.csv"))
 
 p = ggplot(dat[dat$x_axis > (-10000) & dat$x_axis < 2000,], aes(x_axis, y_axis, fill= cluster)) +
     geom_tile() +
@@ -210,9 +210,9 @@ p = ggplot(dat[dat$x_axis > (-10000) & dat$x_axis < 2000,], aes(x_axis, y_axis, 
     theme_void() +
     theme(legend.position="none")
 
-ggsave("Fig6d_Afp_Hepatocytes_enhancers.png", p, width = 5, height = 5, dpi = 300)
+ggsave("Fig6e_Afp_Hepatocytes_enhancers.png", p, width = 5, height = 5, dpi = 300)
 
-dat = read.csv(paste0(web_path, "/Fig6d_Afp_Hepatocytes_prediction.csv"))
+dat = read.csv(paste0(web_path, "/Fig6e_Afp_Hepatocytes_prediction.csv"))
 
 p = ggplot(dat[dat$x_axis > (-100) & dat$x_axis < 20,], aes(x_axis, y_axis, fill= score)) +
     geom_tile() +
@@ -223,6 +223,6 @@ p = ggplot(dat[dat$x_axis > (-100) & dat$x_axis < 20,], aes(x_axis, y_axis, fill
     theme(legend.position="none",
           panel.background = element_rect(fill = "#440154", color = NA))
 
-ggsave("Fig6f_Afp_Hepatocytes_prediction_subregion.png", p, width = 5, height = 5, dpi = 300)
+ggsave("Fig6g_Afp_Hepatocytes_prediction_subregion.png", p, width = 5, height = 5, dpi = 300)
 p
 ```
